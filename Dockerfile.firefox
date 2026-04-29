@@ -1,0 +1,20 @@
+FROM ubuntu:22.04
+
+# Установка Firefox и зависимостей для GUI
+RUN apt-get update && apt-get install -y \
+    firefox \
+    libx11-6 \
+    libxext6 \
+    libxrender1 \
+    libxtst6 \
+    libxi6 \
+    xauth \
+    && rm -rf /var/lib/apt/lists/*
+
+# Создание пользователя для безопасного запуска (не root)
+RUN useradd -m -s /bin/bash firefox-user
+
+# Переключение на непривилегированного пользователя
+USER firefox-user
+
+CMD ["firefox"]

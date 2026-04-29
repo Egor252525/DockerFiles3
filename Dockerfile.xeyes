@@ -1,0 +1,10 @@
+# Используем минимальный образ Alpine Linux
+FROM alpine:latest
+
+# Устанавливаем xeyes и необходимые X11-клиентские библиотеки
+RUN apk add --no-cache \
+    xeyes \
+    libx11 \
+    xauth
+
+CMD ["xeyes"]

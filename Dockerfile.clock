@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+
+# Устанавливаем Tkinter и X11 библиотеки
+RUN apt-get update && apt-get install -y \
+    python3-tk \
+    tk-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Копируем программу
+COPY clock.py .
+
+# Запускаем
+CMD ["python", "clock.py"]

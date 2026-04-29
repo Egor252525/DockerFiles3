@@ -1,0 +1,21 @@
+# Используем актуальный образ из официальной сборки OpenJDK
+FROM eclipse-temurin:17-jdk
+
+# Устанавливаем X11-клиентские библиотеки, которые необходимы для AWT/Swing
+RUN apt-get update && apt-get install -y \
+    libx11-6 \
+    libxext6 \
+    libxrender1 \
+    libxtst6 \
+    libxi6 \
+    xauth \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Копируем исходный код и компилируем
+COPY Calculator.java .
+RUN javac Calculator.java
+
+# Запуск
+CMD ["java", "Calculator"]
